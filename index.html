@@ -52,7 +52,7 @@
     .callout{padding:12px;border:1px dashed var(--rule);border-radius:12px;background:rgba(245,158,11,.08)}
     .grid{display:grid;gap:12px}
     @media(min-width:760px){.grid.cols-2{grid-template-columns:1fr 1fr}}
-    .diagram{display:block;margin:8px auto;border:1px solid var(--rule);border-radius:10px;background:var(--panel)}
+    .diagram{display:block;margin:8px auto;border:1px solid var(--rule);border-radius:10px;background:var(--panel);max-width:100%;height:auto}
     .foot{margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
     .tear{margin-top:18px;border-top:1px dashed var(--rule);padding-top:12px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
     .chip{border:1px solid var(--rule);padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.02);font-size:13px}
@@ -170,7 +170,6 @@
       <div class="chip">Header: p = 31</div>
       <div class="chip">ECC: RS(31,19) or Golay(24,12,8)</div>
       <div class="chip">Key: Y|D|J|Io</div>
-      
     </div>
 
     <div class="foot">&copy; <span id="y"></span> Tristan White • CC BY-NC-SA 4.0</div>
@@ -180,10 +179,12 @@
     // Footer year
     document.getElementById("y").textContent = new Date().getFullYear();
 
-    // --- Draw 31-bit header ring ---
+    // --- Draw 31-bit header ring (responsive viewBox) ---
     (function(){
       const bits = "1011101001101010010110010010111"; // illustrative example (31 bits)
       const svg = document.getElementById('ring');
+      const W = 280, H = 280;
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`); // makes it scale with CSS
       const cx = 140, cy = 140, rOuter = 100, rInner1 = 82, rInner0 = 90;
       // background circle
       const bg = document.createElementNS("http://www.w3.org/2000/svg","circle");
@@ -215,16 +216,19 @@
       svg.appendChild(t);
     })();
 
-    // --- Draw prime-spaced beacon timeline ---
+    // --- Draw prime-spaced beacon timeline (responsive viewBox) ---
     (function(){
       const svg = document.getElementById('timeline');
       const w=720, h=90, margin=20;
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`); // makes it scale with CSS
+
       // baseline
       const line = document.createElementNS("http://www.w3.org/2000/svg","line");
       line.setAttribute("x1",margin); line.setAttribute("y1",h/2);
       line.setAttribute("x2",w-margin); line.setAttribute("y2",h/2);
       line.setAttribute("stroke","#7b849b"); line.setAttribute("stroke-width","1.2");
       svg.appendChild(line);
+
       // prime gaps pattern (2,3,5,7,11) then repeat
       const gaps = [2,3,5,7,11], unit=18; // 18px per unit for visibility
       let x = margin;
