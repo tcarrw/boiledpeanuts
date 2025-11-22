@@ -63,12 +63,38 @@
       -webkit-text-fill-color:transparent;
       color:transparent;
     }
+    .nav-toggle{
+      display:none;
+      background:none;
+      border:1px solid var(--rule);
+      border-radius:8px;
+      padding:8px 12px;
+      color:var(--ink);
+      font-size:14px;
+      cursor:pointer;
+      margin-left:auto;
+    }
     .site-nav{
       display:flex;
       flex-wrap:wrap;
       gap:8px 16px;
     }
-    .site-nav a{font-size:14px}
+    .site-nav a{font-size:14px;white-space:nowrap;}
+    
+    @media(max-width:768px){
+      .nav-toggle{display:block}
+      .site-nav{
+        display:none;
+        width:100%;
+        flex-direction:column;
+        gap:8px;
+        padding-top:12px;
+        border-top:1px solid var(--rule);
+        margin-top:8px;
+      }
+      .site-nav.open{display:flex}
+      .site-nav a{padding:8px 0;font-size:14px}
+    }
 
     .wrap{max-width:var(--maxw);margin:0 auto;padding:40px 20px 80px}
     header{text-align:center;margin-bottom:24px}
@@ -81,7 +107,7 @@
       color:transparent;
       display:inline-block; margin-bottom:4px; line-height:1;
     }
-    h1{margin:0 0 6px;font-size:clamp(24px,4.5vw,34px);line-height:1.2}
+    h1{margin:0 0 6px;font-size:clamp(20px,4.5vw,34px);line-height:1.2}
     .subtitle{color:var(--muted);font-size:15px}
     .meta{margin-top:6px;color:var(--muted);font-size:13px}
     section{background:rgba(255,255,255,.02);border:1px solid var(--rule);
@@ -90,9 +116,29 @@
     h3{margin:14px 0 6px;font-size:17px}
     p{margin:8px 0 0}
     ul,ol{margin:8px 0 0 18px}
-    .equation{display:block;margin:10px 0;padding:10px 12px;background:var(--code);
-      border:1px solid var(--rule);border-radius:10px;
-      font-family:ui-monospace,Menlo,Consolas,"Courier New",monospace;overflow-x:auto;white-space:nowrap}
+    
+    /* Fixed equation boxes */
+    .equation{
+      display:block;
+      margin:10px 0;
+      padding:10px 12px;
+      background:var(--code);
+      border:1px solid var(--rule);
+      border-radius:10px;
+      font-family:ui-monospace,Menlo,Consolas,"Courier New",monospace;
+      overflow-x:auto;
+      white-space:pre-wrap;
+      word-wrap:break-word;
+      font-size:14px;
+      line-height:1.4;
+    }
+    @media(max-width:500px){
+      .equation{
+        font-size:12px;
+        padding:8px 10px;
+      }
+    }
+    
     .callout{padding:12px;border:1px dashed var(--rule);border-radius:12px;background:rgba(245,158,11,.08)}
     .grid{display:grid;gap:12px}
     @media(min-width:760px){.grid.cols-2{grid-template-columns:1fr 1fr}}
@@ -116,7 +162,8 @@
       gap:16px;
       margin-top:12px;
     }
-    @media(min-width:600px){.video-grid{grid-template-columns:1fr 1fr}}
+    @media(min-width:600px){.video-grid.cols-3{grid-template-columns:1fr 1fr 1fr}}
+    @media(max-width:599px){.video-grid{grid-template-columns:1fr}}
     .video-card{
       background:var(--panel);
       border:1px solid var(--rule);
@@ -146,6 +193,11 @@
       font-size:13px;
       color:var(--muted);
       margin:0;
+    }
+    .video-card-artist{
+      font-size:12px;
+      color:var(--accent);
+      margin:4px 0 0;
     }
 
     .tear{margin-top:18px;border-top:1px dashed var(--rule);padding-top:12px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
@@ -187,18 +239,17 @@
         <span>🥜</span>
         <span class="site-title-text">Boiled Peanuts</span>
       </div>
-      <nav class="site-nav">
-        <a href="https://manifolddynamics.plnt.earth">Manifold Dynamics</a>
-        <a href="https://manifolddynamics.plnt.earth/t">Manifold T</a>
-        <a href="https://infinity.plnt.earth">Infinity</a>
-        <a href="https://bejeweled.plnt.earth">Bejeweled</a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation">Menu ▾</button>
+      <nav class="site-nav" id="siteNav">
         <a href="https://time.plnt.earth">Time</a>
-        <a href="https://time.plnt.earth/elevator/index.html">Elevator</a>
+        <a href="https://time.plnt.earth/elevator">Elevator</a>
+        <a href="https://time.plnt.earth/anchors">Anchors</a>
+        <a href="https://time.plnt.earth/map">Map</a>
+        <a href="https://time.plnt.earth/charter">Charter</a>
+        <a href="https://bejeweled.plnt.earth">Bejeweled</a>
         <a href="https://honey.plnt.earth">Honey</a>
         <a href="https://mirror.plnt.earth">Mirror</a>
         <a href="https://earth.plnt.earth">Earth</a>
-        <a href="https://time.plnt.earth/anchors/index.html">Anchors</a>
-        <a href="https://time.plnt.earth/map/index.html">Map</a>
       </nav>
     </div>
   </div>
@@ -224,7 +275,8 @@
         </div>
         <div>
           <h3>Illumina-1 (minimal spec)</h3>
-          <div class="equation">M = { prime length <i>p</i>, Barker-like autocorrelation, checksum } ; p ∈ {31, 47}</div>
+          <div class="equation">M = { prime length p, Barker-like autocorrelation, checksum }
+p ∈ {31, 47}</div>
           <ul>
             <li><strong>ECC:</strong> RS(31,19) or extended Golay(24,12,8)</li>
             <li><strong>Anchors:</strong> ( α, m<sub>e</sub>/m<sub>p</sub>, Q, Gℏ/c³ )</li>
@@ -235,28 +287,42 @@
 
     <section id="taste" class="taste-section">
       <h2>🥜 Taste the Flavor</h2>
-      <p>Experience the essence of boiled peanuts — roadside culture, slow-cooked tradition, and Southern hospitality.</p>
-      <div class="video-grid">
+      <p>Experience the essence of boiled peanuts — the smell, the sign, and the key.</p>
+      <div class="video-grid cols-3">
         <div class="video-card">
           <iframe 
-            src="https://www.youtube-nocookie.com/embed/VIDEO_ID_1?modestbranding=1&rel=0" 
-            title="Boiled Peanuts Video 1"
+            src="https://www.youtube-nocookie.com/embed/eVli-tstM5E?modestbranding=1&rel=0" 
+            title="Espresso - Sabrina Carpenter"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowfullscreen></iframe>
           <div class="video-card-info">
-            <p class="video-card-title">The Roadside Stand</p>
-            <p class="video-card-desc">Where the smell meets the highway.</p>
+            <p class="video-card-title">Smell — Espresso</p>
+            <p class="video-card-desc">The aroma that pulls you in.</p>
+            <p class="video-card-artist">Sabrina Carpenter</p>
           </div>
         </div>
         <div class="video-card">
           <iframe 
-            src="https://www.youtube-nocookie.com/embed/VIDEO_ID_2?modestbranding=1&rel=0" 
-            title="Boiled Peanuts Video 2"
+            src="https://www.youtube-nocookie.com/embed/aSugSGCC12I?modestbranding=1&rel=0" 
+            title="Manchild - Sabrina Carpenter"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowfullscreen></iframe>
           <div class="video-card-info">
-            <p class="video-card-title">Slow Cook, Deep Flavor</p>
-            <p class="video-card-desc">Patience is the secret ingredient.</p>
+            <p class="video-card-title">Sign — Manchild</p>
+            <p class="video-card-desc">The signal that marks the spot.</p>
+            <p class="video-card-artist">Sabrina Carpenter</p>
+          </div>
+        </div>
+        <div class="video-card">
+          <iframe 
+            src="https://www.youtube-nocookie.com/embed/8qnOpJfFfpU?modestbranding=1&rel=0" 
+            title="Yucky Blucky Fruitcake - Doechii"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+          <div class="video-card-info">
+            <p class="video-card-title">Key — Yucky Blucky Fruitcake</p>
+            <p class="video-card-desc">The batch stamp that unlocks it all.</p>
+            <p class="video-card-artist">Doechii</p>
           </div>
         </div>
       </div>
@@ -287,16 +353,18 @@
       <p class="callout">Black ticks = 1; gray ticks = 0. Place as notches around a lid or as dots around a label border.</p>
 
       <h3>2.2 Beacon cadence (prime-spaced repeats)</h3>
-      <svg id="timeline" class="diagram" width="720" height="90" role="img" aria-label="Beacon timeline with prime-spaced intervals"></svg>
+      <svg id="timeline" class="diagram" width="100%" height="90" role="img" aria-label="Beacon timeline with prime-spaced intervals"></svg>
       <p class="callout">Example spacing: 2, 3, 5, 7, 11… seconds, then repeat. Any receiver can "lock" by correlating the 31/47 header.</p>
     </section>
 
     <section id="spec">
       <h2>3) Minimal Illumina-1 you can print on a label</h2>
       <h3>3.1 Handshake header</h3>
-      <div class="equation">M = { prime length <i>p</i>, Barker-like autocorrelation, checksum } ; p ∈ {31, 47}</div>
+      <div class="equation">M = { prime length p, Barker-like autocorrelation, checksum }
+p ∈ {31, 47}</div>
       <p><em>Example bitstring (illustrative only):</em></p>
-      <div class="equation">p = 31 ; 1011101001101010010110010010111</div>
+      <div class="equation">p = 31
+1011101001101010010110010010111</div>
 
       <h3>3.2 ECC (pick one)</h3>
       <ul>
@@ -305,10 +373,11 @@
       </ul>
 
       <h3>3.3 Dimensionless anchors</h3>
-      <div class="equation"><b>a</b> = ( α, m<sub>e</sub>/m<sub>p</sub>, Q, Gℏ/c³ )</div>
+      <div class="equation">a = ( α, m_e/m_p, Q, Gℏ/c³ )</div>
 
       <h3>3.4 Jupiter ephemeris key (unit-free)</h3>
-      <div class="equation">K = { Y<sub>64</sub>, D<sub>92</sub>, J<sub>64</sub>, Io<sub>64</sub> } → year mod 64, day-bucket, rotation bucket, phase bucket</div>
+      <div class="equation">K = { Y_64, D_92, J_64, Io_64 }
+→ year mod 64, day-bucket, rotation bucket, phase bucket</div>
       <p>Publish your exact bucketization and reconstruction tolerance with the batch.</p>
     </section>
 
@@ -347,6 +416,13 @@
   </footer>
 
   <script>
+    // NAV TOGGLE
+    document.getElementById('navToggle').addEventListener('click', function(){
+      var nav = document.getElementById('siteNav');
+      nav.classList.toggle('open');
+      this.textContent = nav.classList.contains('open') ? 'Menu ▴' : 'Menu ▾';
+    });
+
     // --- Draw 31-bit header ring (responsive viewBox) ---
     (function(){
       const bits = "1011101001101010010110010010111"; // illustrative example (31 bits)
@@ -389,6 +465,7 @@
       const svg = document.getElementById('timeline');
       const w=720, h=90, margin=20;
       svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
 
       // baseline
       const line = document.createElementNS("http://www.w3.org/2000/svg","line");
