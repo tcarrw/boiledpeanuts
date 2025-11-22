@@ -29,12 +29,56 @@
       color:var(--ink);
       font:16px/1.55 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
     }
+    a{color:var(--link);text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    /* SITE HEADER */
+    .site-header{
+      background:var(--panel);
+      border-bottom:1px solid var(--rule);
+      padding:12px 20px;
+      position:sticky;
+      top:0;
+      z-index:100;
+    }
+    .site-header-inner{
+      max-width:var(--maxw);
+      margin:0 auto;
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      gap:12px 24px;
+    }
+    .site-title{
+      font-weight:700;
+      font-size:18px;
+      display:flex;
+      align-items:center;
+      gap:6px;
+    }
+    .site-title-text{
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      -webkit-background-clip:text;
+      background-clip:text;
+      -webkit-text-fill-color:transparent;
+      color:transparent;
+    }
+    .site-nav{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px 16px;
+    }
+    .site-nav a{font-size:14px}
+
     .wrap{max-width:var(--maxw);margin:0 auto;padding:40px 20px 80px}
     header{text-align:center;margin-bottom:24px}
     .logo{
       font-size:clamp(48px,7vw,88px); font-weight:900; letter-spacing:1px;
       background:linear-gradient(135deg,var(--accent),var(--accent-2));
-      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      -webkit-background-clip:text;
+      background-clip:text;
+      -webkit-text-fill-color:transparent;
+      color:transparent;
       display:inline-block; margin-bottom:4px; line-height:1;
     }
     h1{margin:0 0 6px;font-size:clamp(24px,4.5vw,34px);line-height:1.2}
@@ -48,24 +92,117 @@
     ul,ol{margin:8px 0 0 18px}
     .equation{display:block;margin:10px 0;padding:10px 12px;background:var(--code);
       border:1px solid var(--rule);border-radius:10px;
-      font-family:ui-monospace,Menlo,Consolas,"Courier New",monospace;overflow:auto;white-space:nowrap}
+      font-family:ui-monospace,Menlo,Consolas,"Courier New",monospace;overflow-x:auto;white-space:nowrap}
     .callout{padding:12px;border:1px dashed var(--rule);border-radius:12px;background:rgba(245,158,11,.08)}
     .grid{display:grid;gap:12px}
     @media(min-width:760px){.grid.cols-2{grid-template-columns:1fr 1fr}}
     .diagram{display:block;margin:8px auto;border:1px solid var(--rule);border-radius:10px;background:var(--panel);max-width:100%;height:auto}
-    .foot{margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+
+    /* TASTE VIDEOS */
+    .taste-section{
+      background:linear-gradient(135deg,rgba(124,58,237,.06),rgba(245,158,11,.06));
+      border:2px solid var(--accent);
+      box-shadow:0 4px 24px rgba(124,58,237,.15);
+    }
+    .taste-section h2{
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      -webkit-background-clip:text;
+      background-clip:text;
+      -webkit-text-fill-color:transparent;
+      color:transparent;
+    }
+    .video-grid{
+      display:grid;
+      gap:16px;
+      margin-top:12px;
+    }
+    @media(min-width:600px){.video-grid{grid-template-columns:1fr 1fr}}
+    .video-card{
+      background:var(--panel);
+      border:1px solid var(--rule);
+      border-radius:12px;
+      overflow:hidden;
+      transition:transform .2s ease, box-shadow .2s ease;
+    }
+    .video-card:hover{
+      transform:translateY(-2px);
+      box-shadow:0 8px 24px rgba(0,0,0,.3);
+    }
+    .video-card iframe{
+      width:100%;
+      aspect-ratio:16/9;
+      border:0;
+      display:block;
+    }
+    .video-card-info{
+      padding:12px;
+    }
+    .video-card-title{
+      font-weight:600;
+      font-size:15px;
+      margin:0 0 4px;
+    }
+    .video-card-desc{
+      font-size:13px;
+      color:var(--muted);
+      margin:0;
+    }
+
     .tear{margin-top:18px;border-top:1px dashed var(--rule);padding-top:12px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
     .chip{border:1px solid var(--rule);padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.02);font-size:13px}
-    a{color:var(--link)}
+
+    /* FOOTER */
+    footer{
+      margin-top:40px;
+      padding:36px 20px 20px;
+      border-top:1px solid var(--rule);
+      background:linear-gradient(180deg,rgba(255,255,255,.02),transparent);
+      text-align:center;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .footer-earth{
+      margin-bottom:24px;
+      padding-bottom:24px;
+      border-bottom:1px solid var(--rule);
+      font-size:14px;
+      line-height:1.6;
+    }
+    .footer-earth a{color:var(--accent);font-weight:600}
+
     @media print{
       body{background:#fff}
+      .site-header{position:static}
       .wrap{padding:20px 16px 24px}
       .diagram{background:#fff}
       .chip{background:#fff}
+      .taste-section{border-color:var(--rule);box-shadow:none}
     }
   </style>
 </head>
 <body>
+  <div class="site-header">
+    <div class="site-header-inner">
+      <div class="site-title">
+        <span>🥜</span>
+        <span class="site-title-text">Boiled Peanuts</span>
+      </div>
+      <nav class="site-nav">
+        <a href="https://manifolddynamics.plnt.earth">Manifold Dynamics</a>
+        <a href="https://manifolddynamics.plnt.earth/t">Manifold T</a>
+        <a href="https://infinity.plnt.earth">Infinity</a>
+        <a href="https://bejeweled.plnt.earth">Bejeweled</a>
+        <a href="https://time.plnt.earth">Time</a>
+        <a href="https://time.plnt.earth/elevator/index.html">Elevator</a>
+        <a href="https://honey.plnt.earth">Honey</a>
+        <a href="https://mirror.plnt.earth">Mirror</a>
+        <a href="https://earth.plnt.earth">Earth</a>
+        <a href="https://time.plnt.earth/anchors/index.html">Anchors</a>
+        <a href="https://time.plnt.earth/map/index.html">Map</a>
+      </nav>
+    </div>
+  </div>
+
   <div class="wrap">
     <header>
       <div class="logo" role="img" aria-label="Illumina, Greek tau symbol">&tau;</div>
@@ -87,11 +224,40 @@
         </div>
         <div>
           <h3>Illumina-1 (minimal spec)</h3>
-          <div class="equation">M = &lbrace; prime length <i>p</i>, Barker-like autocorrelation, checksum &rbrace; &nbsp; ; &nbsp; p &in; {31, 47}</div>
+          <div class="equation">M = { prime length <i>p</i>, Barker-like autocorrelation, checksum } ; p ∈ {31, 47}</div>
           <ul>
             <li><strong>ECC:</strong> RS(31,19) or extended Golay(24,12,8)</li>
-            <li><strong>Anchors:</strong> ( &alpha;, m<sub>e</sub>/m<sub>p</sub>, Q, G&hbar;/c<sup>3</sup> )</li>
+            <li><strong>Anchors:</strong> ( α, m<sub>e</sub>/m<sub>p</sub>, Q, Gℏ/c³ )</li>
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="taste" class="taste-section">
+      <h2>🥜 Taste the Flavor</h2>
+      <p>Experience the essence of boiled peanuts — roadside culture, slow-cooked tradition, and Southern hospitality.</p>
+      <div class="video-grid">
+        <div class="video-card">
+          <iframe 
+            src="https://www.youtube-nocookie.com/embed/VIDEO_ID_1?modestbranding=1&rel=0" 
+            title="Boiled Peanuts Video 1"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+          <div class="video-card-info">
+            <p class="video-card-title">The Roadside Stand</p>
+            <p class="video-card-desc">Where the smell meets the highway.</p>
+          </div>
+        </div>
+        <div class="video-card">
+          <iframe 
+            src="https://www.youtube-nocookie.com/embed/VIDEO_ID_2?modestbranding=1&rel=0" 
+            title="Boiled Peanuts Video 2"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+          <div class="video-card-info">
+            <p class="video-card-title">Slow Cook, Deep Flavor</p>
+            <p class="video-card-desc">Patience is the secret ingredient.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -101,11 +267,11 @@
       <div class="grid cols-2">
         <div>
           <h3>Courier (Jar)</h3>
-          <p>High sender &tau;/bit, ultra-low recipient &tau;/bit. Ideal for durable artifacts or slow links. Put Illumina-1 <em>inside</em> the jar label.</p>
+          <p>High sender τ/bit, ultra-low recipient τ/bit. Ideal for durable artifacts or slow links. Put Illumina-1 <em>inside</em> the jar label.</p>
         </div>
         <div>
           <h3>Lighthouse (Beacon)</h3>
-          <p>Repeat the header on a cadence. It’s just the “smell on the roadside” &mdash; recognizable even without a payload.</p>
+          <p>Repeat the header on a cadence. It's just the "smell on the roadside" — recognizable even without a payload.</p>
         </div>
         <div>
           <h3>Jupiter (Address &amp; Clock)</h3>
@@ -122,27 +288,27 @@
 
       <h3>2.2 Beacon cadence (prime-spaced repeats)</h3>
       <svg id="timeline" class="diagram" width="720" height="90" role="img" aria-label="Beacon timeline with prime-spaced intervals"></svg>
-      <p class="callout">Example spacing: 2, 3, 5, 7, 11&hellip; seconds, then repeat. Any receiver can “lock” by correlating the 31/47 header.</p>
+      <p class="callout">Example spacing: 2, 3, 5, 7, 11… seconds, then repeat. Any receiver can "lock" by correlating the 31/47 header.</p>
     </section>
 
     <section id="spec">
       <h2>3) Minimal Illumina-1 you can print on a label</h2>
       <h3>3.1 Handshake header</h3>
-      <div class="equation">M = &lbrace; prime length <i>p</i>, Barker-like autocorrelation, checksum &rbrace; &nbsp; ; &nbsp; p &in; {31, 47}</div>
+      <div class="equation">M = { prime length <i>p</i>, Barker-like autocorrelation, checksum } ; p ∈ {31, 47}</div>
       <p><em>Example bitstring (illustrative only):</em></p>
-      <div class="equation">p = 31 &nbsp; ; &nbsp; 1011101001101010010110010010111</div>
+      <div class="equation">p = 31 ; 1011101001101010010110010010111</div>
 
       <h3>3.2 ECC (pick one)</h3>
       <ul>
-        <li>Reed&ndash;Solomon RS(31,19) over GF(32)</li>
+        <li>Reed–Solomon RS(31,19) over GF(32)</li>
         <li>Extended Golay (24,12,8) (tiny, robust)</li>
       </ul>
 
       <h3>3.3 Dimensionless anchors</h3>
-      <div class="equation"><b>a</b> = ( &alpha;, m<sub>e</sub>/m<sub>p</sub>, Q, G&hbar;/c<sup>3</sup> )</div>
+      <div class="equation"><b>a</b> = ( α, m<sub>e</sub>/m<sub>p</sub>, Q, Gℏ/c³ )</div>
 
       <h3>3.4 Jupiter ephemeris key (unit-free)</h3>
-      <div class="equation">K = &lbrace; Y<sub>64</sub>, D<sub>92</sub>, J<sub>64</sub>, Io<sub>64</sub> &rbrace; &nbsp; &rarr; &nbsp; year mod 64, day-bucket, rotation bucket, phase bucket</div>
+      <div class="equation">K = { Y<sub>64</sub>, D<sub>92</sub>, J<sub>64</sub>, Io<sub>64</sub> } → year mod 64, day-bucket, rotation bucket, phase bucket</div>
       <p>Publish your exact bucketization and reconstruction tolerance with the batch.</p>
     </section>
 
@@ -151,7 +317,7 @@
       <ol>
         <li>Pick <strong>p = 31</strong>. Print the 31-bit header as notches/dots around a circular lid design.</li>
         <li>Add a small <strong>parity code</strong> (16-bit checksum or Golay(24,12,8)) to a one-line payload (e.g., a URL or contact).</li>
-        <li>Stamp a <strong>Jupiter key</strong> <code>Y|D|J|Io</code> (four small integers) on the label as your “batch code.”</li>
+        <li>Stamp a <strong>Jupiter key</strong> <code>Y|D|J|Io</code> (four small integers) on the label as your "batch code."</li>
         <li>Make a small <strong>beacon card</strong> that repeats the same 31-bit header every 2,3,5,7 seconds (light blinks, sounds, or marks).</li>
         <li>Publish your header/ECC/key mapping once (pre-register), so anyone can verify and replicate.</li>
       </ol>
@@ -160,31 +326,33 @@
     <section id="safety">
       <h2>5) Safety &amp; norms</h2>
       <div class="callout">
-        Use <em>diagnostic</em> encodings that don’t perturb anything physical. Keep transmissions within legal spectrum rules.
+        Use <em>diagnostic</em> encodings that don't perturb anything physical. Keep transmissions within legal spectrum rules.
         Pre-register your code family, statistic, and thresholds; publish null ensembles; invite replication.
       </div>
     </section>
 
     <div class="tear">
-      <div class="chip">&tau; — Illumina</div>
+      <div class="chip">τ — Illumina</div>
       <div class="chip">Header: p = 31</div>
       <div class="chip">ECC: RS(31,19) or Golay(24,12,8)</div>
       <div class="chip">Key: Y|D|J|Io</div>
     </div>
-
-    <div class="foot">&copy; <span id="y"></span> Tristan White • CC BY-NC-SA 4.0</div>
   </div>
 
-  <script>
-    // Footer year
-    document.getElementById("y").textContent = new Date().getFullYear();
+  <footer>
+    <div class="footer-earth">
+      <a href="https://earth.plnt.earth">Earth</a> is a grounding page. This one stays. A place to hold joy, music, and motion — untouched by the noise. If the system shifts, Earth remains.
+    </div>
+    © 2025 Tristan White • CC BY-NC-SA 4.0
+  </footer>
 
+  <script>
     // --- Draw 31-bit header ring (responsive viewBox) ---
     (function(){
       const bits = "1011101001101010010110010010111"; // illustrative example (31 bits)
       const svg = document.getElementById('ring');
       const W = 280, H = 280;
-      svg.setAttribute('viewBox', `0 0 ${W} ${H}`); // makes it scale with CSS
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
       const cx = 140, cy = 140, rOuter = 100, rInner1 = 82, rInner0 = 90;
       // background circle
       const bg = document.createElementNS("http://www.w3.org/2000/svg","circle");
@@ -220,7 +388,7 @@
     (function(){
       const svg = document.getElementById('timeline');
       const w=720, h=90, margin=20;
-      svg.setAttribute('viewBox', `0 0 ${w} ${h}`); // makes it scale with CSS
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
 
       // baseline
       const line = document.createElementNS("http://www.w3.org/2000/svg","line");
@@ -230,7 +398,7 @@
       svg.appendChild(line);
 
       // prime gaps pattern (2,3,5,7,11) then repeat
-      const gaps = [2,3,5,7,11], unit=18; // 18px per unit for visibility
+      const gaps = [2,3,5,7,11], unit=18;
       let x = margin;
       for(let i=0;i<10;i++){
         const g = gaps[i % gaps.length];
